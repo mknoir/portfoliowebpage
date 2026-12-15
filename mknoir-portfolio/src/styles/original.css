@@ -57,11 +57,6 @@
 .original-portfolio .original-sync-theme { padding-block: 12px; font-size: 12px; color: var(--muted-foreground); text-align: left; text-underline-offset: 4px; }
 .original-portfolio .original-sync-theme:hover { text-decoration: underline; }
 .original-portfolio .original-thoughts { text-align: center; }
-.original-portfolio .original-waveform { position: relative; display: flex; height: 96px; width: 100%; gap: 2px; align-items: center; justify-content: center; overflow: hidden; }
-.original-portfolio .original-waveform i { display: block; flex-shrink: 0; width: 3px; border-radius: 999px; background: color-mix(in srgb, var(--muted-foreground) 20%, transparent); }
-.original-portfolio .original-waveform[data-active='true'] i { background: var(--primary); }
-.original-portfolio .original-voice-error { padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
-.original-portfolio .original-voice-disclosure { color: var(--muted-foreground); font-size: 11px; line-height: 1.8; }
 .original-portfolio .appearance-picker-heading h2 { font-weight: 700; font-size: 31px; }
 .original-portfolio .original-project-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .original-portfolio .original-project-heading { gap: 12px; flex-wrap: wrap; }
@@ -79,7 +74,6 @@
   .original-portfolio .original-menu-toggle { display: inline-flex; width: 44px; height: 44px; }
   .original-portfolio .appearance-trigger { width: 44px; height: 44px; }
   .original-portfolio [data-original-hero] { padding-block: 64px; }
-  .original-portfolio .original-waveform { gap: 1px; }
 }
 @media (max-width: 359px) {
   .original-portfolio .original-brand { font-size: 16px; }

@@ -20,6 +20,9 @@
 # production
 /build
 
+# Unpublished writing stays local
+/drafts/
+
 # misc
 .DS_Store
 *.pem

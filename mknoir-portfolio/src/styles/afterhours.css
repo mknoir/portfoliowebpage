@@ -146,6 +146,10 @@
 .afterhours-about-copy > h2 > span { color: #b73815; }
 .afterhours-about-copy > p { margin-top: 18px; font-size: 14px; line-height: 1.7; max-width: 43ch; }
 .afterhours-about-copy > .afterhours-text-link { margin-top: 19px; }
+.afterhours-talk { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; padding: 55px 3.8%; border-top: 1px solid var(--ah-ink); }
+.afterhours-talk h2 { margin: 24px 0; font-size: clamp(48px, 6vw, 90px); line-height: .93; }
+.afterhours-talk h2 span { color: var(--ah-orange); }
+.afterhours-talk > div:first-child p { max-width: 365px; line-height: 1.65; font-size: 15px; }
 .afterhours-thoughts { display: grid; grid-template-columns: .43fr 1fr .52fr; align-items: center; gap: 5%; padding: 55px 3.8%; border-top: 1px solid var(--ah-ink); }
 .afterhours-thoughts > .afterhours-label { align-self: start; padding-top: 6px; }
 .afterhours-thoughts h2 { font-size: clamp(45px, 5.3vw, 80px); line-height: .93; }
@@ -315,6 +319,7 @@
   .afterhours-about-copy > h2 { font-size: 23vw; margin-block: 25px; }
   .afterhours-about-copy > p { font-size: 13px; max-width: 42ch; }
   .afterhours-about-copy > .afterhours-text-link { margin-top: 13px; }
+  .afterhours-talk { grid-template-columns: 1fr; gap: 24px; padding: 32px 5%; }
   .afterhours-thoughts { display: block; padding: 32px 5%; }
   .afterhours-thoughts h2 { font-size: 15vw; margin-block: 24px; }
   .afterhours-thoughts > div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
