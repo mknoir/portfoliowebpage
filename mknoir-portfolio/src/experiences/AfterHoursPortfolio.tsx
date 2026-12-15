@@ -7,6 +7,7 @@ import localFont from 'next/font/local'
 import { ArrowDown, ArrowRight, ArrowUpRight, Bike, Mountain, Waves, Wind } from 'lucide-react'
 import { AppearanceSwitcher } from '@/components/AppearanceSwitcher'
 import { ThoughtPreview } from '@/components/ThoughtPreview'
+import { VoiceControls, VOICE_INTRO } from '@/components/VoiceControls'
 import { skillsData } from '@/lib/skills'
 import '@/styles/afterhours.css'
 
@@ -171,7 +172,7 @@ export default function AfterHoursPortfolio({ page = 'home' }: { page?: 'home' |
         <div className="afterhours-hero-type"><p>{mode === 'work' ? 'Hi, I’m Mickey. I’m' : 'Same Mickey. A little'}</p><h1 id="afterhours-title">{mode === 'work' ? <>SERIOUS<br />ABOUT<br /><span>SCIENCE.</span></> : <>LESS<br />SCREEN.<br /><span>MORE SKY.</span></>}</h1></div>
         <div className="afterhours-hero-aside"><span className="afterhours-edition">{mode === 'work' ? 'THE WORK EDITION' : 'THE AFTER HOURS EDITION'}</span><div className="afterhours-hero-note"><span className="afterhours-star" aria-hidden="true">✳</span><p>{mode === 'work' ? 'I build tools for the science I care about. Usually somewhere between a lab bench and a laptop.' : 'I run, cycle, snowboard, and swim. Getting outside is a pretty good way to get out of my own head.'}</p><a href={mode === 'work' ? '#projects' : '#life'}>{mode === 'work' ? 'See what I’m building' : 'Catch me outside'}<ArrowDown size={21} aria-hidden="true" /></a></div></div>
       </div>
-      <div className="afterhours-hero-bottom"><span>{mode === 'work' ? 'Good questions make good projects.' : 'The best route is not always the shortest.'}</span><nav aria-label="Page navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#thoughts">Thoughts</a></nav></div>
+      <div className="afterhours-hero-bottom"><span>{mode === 'work' ? 'Good questions make good projects.' : 'The best route is not always the shortest.'}</span><nav aria-label="Page navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#thoughts">Thoughts</a><a href="#talk">AI Mickey</a></nav></div>
     </section>
 
     <div id="afterhours-content">
@@ -184,6 +185,15 @@ export default function AfterHoursPortfolio({ page = 'home' }: { page?: 'home' |
     </section>
 
     <section className="afterhours-thoughts" id="thoughts" aria-labelledby="afterhours-thoughts-title"><span className="afterhours-label">05 / Notes to self</span><h2 id="afterhours-thoughts-title">THOUGHTS<span>IN PROGRESS.</span></h2><ThoughtPreview appearance="afterhours" /></section>
+
+    <section className="afterhours-talk" id="talk" aria-labelledby="afterhours-talk-title">
+      <div>
+        <span className="afterhours-label">06 / A voice experiment</span>
+        <h2 id="afterhours-talk-title">TALK TO<br /><span>AI MICKEY.</span></h2>
+        <p>{VOICE_INTRO}</p>
+      </div>
+      <VoiceControls />
+    </section>
 
     <footer className="afterhours-footer" id="contact"><div className="afterhours-footer-top"><span className="afterhours-label">Got a good question?</span><a href="mailto:himay75@gmail.com">LET’S<br /><span>TALK.</span><ArrowUpRight strokeWidth={1} aria-hidden="true" /></a><span className="afterhours-email">himay75@gmail.com</span></div><div className="afterhours-footer-bottom"><span>© {new Date().getFullYear()} Mickey Makhija</span><div><a href="https://github.com/mknoir" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a><a href="https://www.linkedin.com/in/himay-makhija-mickey/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a><a href="#hero">Back to top ↑</a></div></div></footer>
   </div>

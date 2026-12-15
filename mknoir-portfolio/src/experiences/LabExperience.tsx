@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, FlaskConical, X } from 'lucide-react'
 import { AppearanceSwitcher } from '@/components/AppearanceSwitcher'
 import { ThoughtPreview } from '@/components/ThoughtPreview'
+import { VoiceControls, VOICE_INTRO } from '@/components/VoiceControls'
 import DnaLoader from '@/components/Dnaloader'
 import { LAB_PROJECTS, LAB_STORIES, type LabStoryId } from '@/lib/lab-stories'
 import '@/styles/lab-experience.css'
@@ -16,7 +17,7 @@ const LabScene = dynamic(() => import('@/components/LabScene'), {
   loading: () => <div className="lab-loading" role="status"><DnaLoader /><span>Opening the lab…</span></div>,
 })
 
-type Panel = LabStoryId | 'projects' | 'work' | 'thoughts' | 'contact' | null
+type Panel = LabStoryId | 'projects' | 'work' | 'thoughts' | 'talk' | 'contact' | null
 const career = [
   [CURRENT_ROLE.period, CURRENT_ROLE.company, CURRENT_ROLE.role, ''],
   ['2025—2026', 'Amgen', 'Associate Scientist / MLE', 'EGNNs, Transformers, target triage, and single-cell / single-nucleus RNA-seq analysis.'],
@@ -53,7 +54,7 @@ export default function LabExperience({ page = 'home' }: { page?: 'home' | 'abou
 
   useEffect(() => {
     const hash = window.location.hash.slice(1)
-    if (hash === 'projects' || hash === 'work' || hash === 'thoughts' || hash === 'contact') setPanel(hash)
+    if (hash === 'projects' || hash === 'work' || hash === 'thoughts' || hash === 'talk' || hash === 'contact') setPanel(hash)
     else if (hash === 'cornucopia') setPanel('laptop')
   }, [])
 
@@ -80,6 +81,7 @@ export default function LabExperience({ page = 'home' }: { page?: 'home' | 'abou
         <button onClick={() => setPanel('projects')}>Projects</button>
         <button onClick={() => setPanel('work')}>Work</button>
         <button onClick={() => setPanel('thoughts')}>Thoughts</button>
+        <button onClick={() => setPanel('talk')}>AI Mickey</button>
         <button onClick={() => setPanel('contact')} className="lab-contact-link">Say hello <ArrowUpRight size={14} /></button>
         <AppearanceSwitcher />
       </nav>
@@ -127,6 +129,11 @@ export default function LabExperience({ page = 'home' }: { page?: 'home' | 'abou
           <ol className="lab-career">{career.map(([year, company, role, detail]) => <li key={year + role}><span>{year}</span><h3>{company}</h3><h4>{role}</h4>{detail ? <p>{detail}</p> : null}</li>)}</ol><a className="lab-inline-link" href="/Mickey_Makhija_Resume.pdf" target="_blank" rel="noopener noreferrer">Open my résumé <ArrowUpRight size={16} /></a>
         </> : panel === 'thoughts' ? <>
           <p className="lab-story-category">An open notebook</p><h2 id="lab-panel-title">Thoughts.</h2><ThoughtPreview appearance="orbit" />
+        </> : panel === 'talk' ? <>
+          <p className="lab-story-category">A voice experiment</p>
+          <h2 id="lab-panel-title">Talk to AI Mickey.</h2>
+          <p className="lab-panel-intro">{VOICE_INTRO}</p>
+          <VoiceControls />
         </> : panel === 'contact' ? <>
           <p className="lab-story-category">Say hello</p><h2 id="lab-panel-title">Something on<br />your mind?</h2><p className="lab-panel-intro">Science, software, an interesting project, or a good trail. I’m happy to chat.</p><div className="lab-story-links"><a href="mailto:himay75@gmail.com">himay75@gmail.com <ArrowUpRight size={17} /></a><a href="https://www.linkedin.com/in/himay-makhija-mickey/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={17} /></a><a href="https://github.com/mknoir" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={17} /></a></div>
         </> : <h2 id="lab-panel-title">Around the lab</h2>}

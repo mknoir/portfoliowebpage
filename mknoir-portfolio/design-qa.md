@@ -113,3 +113,9 @@ Local production preview: http://localhost:3001.
 - Replaced the old marketing homepage preview with Mickey's supplied 1810×1024 screenshot of the Discovery Full Lab Team page. The new descriptive asset path avoids cached copies of the old image; all active and archived screenshot references now use it. The Original retains its existing text-only project cards.
 - Updated image dimensions and alt text. Seasons and The Lab now retain the complete screenshot instead of applying a cover crop; Atlas already uses natural dimensions, and After Hours uses contain. Discovery and App destinations are unchanged.
 - Lint, TypeScript, production build, and diff checks pass. SHA-256 confirms the asset is identical to the supplied image. The local server returns the exact asset and the Next Image optimized response with HTTP 200. Crop rules were reviewed in source; fresh browser screenshot comparison was not performed in this pass.
+
+## AI Mickey in all five designs
+
+- Tested each design in a local production build with Chromium at widths of 320, 390, 800 and 1440 pixels. Both the navigation entry and a direct `#talk` link opened the voice controls with a single Start Conversation button and the ElevenLabs disclosure. No horizontal page overflow was observed.
+- Simulated microphone permission to check that it is requested only after Start Conversation. Checked cancellation, late permission responses, denied access, retry, and closing The Lab and Atlas with Escape. Changing designs with the picker at 390 and 1366 pixels discarded an outstanding permission request and released its simulated stream.
+- Lint, type checking, all 11 appearance tests and the production build passed. The build printed an existing Browserslist data age warning. Testing used no live microphone or ElevenLabs call. Physical devices and other browser engines were outside this pass.

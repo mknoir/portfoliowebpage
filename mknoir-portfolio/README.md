@@ -43,7 +43,7 @@ Atlas defaults to **dark** mode; Seasons, The Original, The Lab, and After Hours
 
 ## Thoughts
 
-The first note, **The scientific method for AI**, lives at `/thoughts/the-scientific-method-for-ai`. All five experiences link to it from Thoughts. The reading page shares appearance colors, keeps the article server-rendered, and returns to the selected design’s Thoughts section. Teaser metadata lives in `src/lib/notes.ts`; the essay and its source links live in its route’s `page.tsx`.
+All five experiences link to published notes from Thoughts. Each reading page shares appearance colors, keeps the article server-rendered, and returns to the selected design’s Thoughts section. Teaser metadata lives in `src/lib/notes.ts`. Each essay and its source links live in `src/app/thoughts/<slug>/page.tsx`. The local `drafts/` directory is ignored by Git and kept outside the app routes and public assets.
 
 ## Active source map
 
@@ -67,7 +67,7 @@ The earlier `MonochromeNotebook.tsx`, `OrbitDesktop.tsx`, and `ObservatoryScene.
 
 Seasons starts with the current Northern Hemisphere season and provides Spring, Summer, Autumn, and Winter controls. The choice changes the palette, landscape grading, and seasonal note. Career entries expand with native disclosure controls. Display typography is Georgia; body copy is self-hosted Satoshi.
 
-The Original uses the recovered Inter font and original shadcn component styling. Its memo and skills radar are in `src/experiences/original/About.tsx`. Intentional additions to the original design are the appearance picker, Cornucopia’s two supplied destinations, and Thoughts / Coming soon. Font provenance and the included Inter license are documented in `src/experiences/original/README.md`.
+The Original uses the recovered Inter font and original shadcn component styling. Its memo and skills radar are in `src/experiences/original/About.tsx`. Intentional additions to the original design are the appearance picker, Cornucopia’s two supplied destinations, and Thoughts. Font provenance and the included Inter license are documented in `src/experiences/original/README.md`.
 
 The Lab contains nine story objects: Mickey in a lab coat, a terminal laptop, cells, a mouse, a robot arm, reagents, a snowboard, a bike, and a wetsuit. Hover previews an object’s story; click or tap opens a native modal. The object index provides equivalent keyboard-accessible buttons. Arrow keys adjust the focused scene, Home or Reset view restores the camera, and Escape closes a story. The scene renders on demand and provides a still fallback if WebGL is unavailable. It is loaded only for The Lab.
 
@@ -75,9 +75,11 @@ Atlas uses a dark cobalt map and chapter structure. After Hours uses oversized B
 
 Informal skill ratings come from `src/lib/skills.ts`. Bike is **75** and Swim is **45**, as requested by Mickey; the other values and The Original’s memo and radar presentation remain intact.
 
-Every experience includes Thoughts marked **Coming soon**. Cornucopia links to [Discovery](https://discovery.cornucopiabio.com) and [the app](https://app.cornucopiabio.com). Preserve the existing employment facts and contact destinations when changing presentation.
+Cornucopia links to [Discovery](https://discovery.cornucopiabio.com) and [the app](https://app.cornucopiabio.com). Preserve the existing employment facts and contact destinations when changing presentation.
 
-The Original includes the opt-in ElevenLabs voice experiment in `src/experiences/original/OriginalVoice.tsx`. Microphone access begins only after Start conversation. The compact DNA indicator reflects real loading and voice connection states; it has no artificial delay. Reduced-motion styles keep it static.
+All five designs offer **AI Mickey**, an opt-in ElevenLabs voice experiment. Use **Talk to Me** in The Original, **AI Mickey** in the Seasons, The Lab, and After Hours navigation, or **AI Mickey** in the Atlas chapter index. Append `#talk` to any home preview URL to open the voice section, panel, or chapter directly.
+
+`src/components/VoiceControls.tsx` and `src/lib/use-mickey-voice.ts` share the voice controls and session lifecycle. Microphone access begins only after **Start Conversation**. Closing the panel or chapter, changing designs, or leaving the page ends the session. The compact DNA indicator reflects real loading and voice connection states; it has no artificial delay. Reduced-motion styles keep it static.
 
 ## Assets and design records
 
